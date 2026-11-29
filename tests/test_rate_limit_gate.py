@@ -367,7 +367,7 @@ def test_history_has_no_sustained_hour() -> None:
     assert (spec.sustained_max_calls, spec.sustained_window_sec) == (None, None)
     clock = _Clock()
     gate = TelegramRateLimitGate(time_func=clock, jitter_func=_no_jitter)
-    for _ in range(75):  # the calibrated pace for seventy-five minutes
+    for _ in range(75):  # 75 windows of 30 s: the calibrated pace for 37.5 minutes
         for _ in range(spec.max_calls):
             assert gate.try_acquire("+1", "history") == 0.0
         clock.now += spec.window_sec
