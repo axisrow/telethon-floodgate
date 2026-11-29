@@ -59,5 +59,5 @@ Supporting modules: `rate_limiter.py` (`ResolveRateLimiter` — the sliding-wind
 - Comments explain *why* with incident references (`#1330`, `#551`, `#955`…) from the origin project `tg_content_factory` — match that style; don't strip the rationale.
 - Tests inject clocks via `time_func` / fake `pool` objects rather than sleeping; `filterwarnings = ["error"]` means any warning (e.g. an unregistered pytest marker) fails the suite.
 - pytest-asyncio `auto` mode; fixture loop scope is `function` (the live `live_telegram` fixture relies on that).
-- Version lives in both `pyproject.toml` and `__init__.py`; update `CHANGELOG.md` per change (entries accumulate under unreleased versions).
+- Version lives in both `pyproject.toml` and `__init__.py`; update `CHANGELOG.md` per change. Version bumps happen ONLY in an explicit release task, which sets the new version in both files together and moves the accumulated `Unreleased` entries into its dated section; regular PRs (fixes and features) leave the version untouched and add their entries under `## Unreleased`.
 - Live `test_live_send_gate` sends 5 messages to Saved Messages through the real gate and asserts the 1/s user-peer pacing engages with no `FloodWaitError`.
