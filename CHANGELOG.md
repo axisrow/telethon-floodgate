@@ -10,6 +10,8 @@
   logged about 10,000 refusals an hour. The burst is the measured guard; the
   two deep floods on record were username resolves. Set a sustained pair on
   the category through `category_limits` to bring an hour back.
+- Test comment: the `history` sustained-hour guard runs 75 windows of 30 s —
+  37.5 simulated minutes, not the seventy-five its comment claimed.
 
 ## 0.1.12 (2026-11-28)
 
